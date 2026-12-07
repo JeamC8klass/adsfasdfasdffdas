@@ -11,6 +11,7 @@ from pathlib import Path
 
 from catalog import RequestError, check_fields, student_courses
 from office import register_student
+from staff import permissions
 
 TTL = 12 * 3600
 COOKIE = "gc_local_session"
@@ -83,10 +84,12 @@ def cookie_digest(header):
 
 
 def identity(db, header):
-    row=db.execute("""SELECT a.id,a.login,a.role,a.user_id FROM local_sessions s
+    row=db.execute("""SELECT a.id,a.login,a.role,a.user_id,a.permissions FROM local_sessions s
         JOIN local_accounts a ON a.id=s.account_id WHERE s.digest=? AND s.expires>?""",
         (cookie_digest(header),int(time.time()))).fetchone()
-    return dict(row) if row else None
+    if not row:
+        return None
+    return dict(row, permissions=permissions(row["permissions"]) if row["role"] == "manager" else [])
 
 
 def login(db, body, previous):

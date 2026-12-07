@@ -67,6 +67,7 @@ module.exports=async function verifyRoles(browser,admin,base,credentials) {
   def=await (await admin.request.get(base+'api/processes/'+pid)).json();
   assert.deepEqual(def.runs.map(r=>[r.source,r.status]),[['answer','done'],['manual','done']]);
   assert(def.runs.every(r=>r.steps.some(s=>s.result==='Нет')));
+  await require('./staff_nested.cjs')(admin,manager,a,base,uid,pid,rolePage,credentials);
   await a.getByRole('button',{name:'Выйти',exact:true}).click();
   await a.getByRole('button',{name:'Войти',exact:true}).waitFor();
   assert.equal((await a.request.get(base+'api/learn')).status(),401);

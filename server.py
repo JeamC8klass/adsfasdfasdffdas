@@ -91,7 +91,8 @@ def initialize(path):
         migrate(db, 7, "contact_details.sql")
         migrate(db, 8, "office.sql")
         migrate(db, 9, "access.sql")
-        if db.execute("PRAGMA user_version").fetchone()[0] != 9:
+        migrate(db, 10, "staff_processes.sql")
+        if db.execute("PRAGMA user_version").fetchone()[0] != 10:
             raise RuntimeError("Неизвестная версия локальной базы данных.")
         seed = ROOT / "groups_seed.json"
         if new_database and seed.is_file():

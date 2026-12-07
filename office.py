@@ -31,6 +31,15 @@ def custom_values(db, uid):
         ORDER BY f.id""", (uid,))
 
 
+def process_options(db):
+    return {
+        "courses": rows(db, "SELECT id,title FROM courses ORDER BY title"),
+        "lessons": rows(db, "SELECT l.id,c.title || ' / ' || l.title AS title FROM lessons l JOIN courses c ON c.id=l.course_id ORDER BY l.id"),
+        "groups": rows(db, "SELECT id, name AS title FROM user_groups ORDER BY name"),
+        "products": rows(db, "SELECT id,title FROM products ORDER BY title"),
+    }
+
+
 def state(db, uid):
     items = [dict(r, fields=json.loads(r["fields"])) for r in db.execute(
         "SELECT * FROM office_records WHERE owner_id IS NULL OR owner_id=? ORDER BY id DESC", (uid,))]
@@ -38,10 +47,7 @@ def state(db, uid):
     settings = {r["section"]: {"fields": json.loads(r["fields"]), "version": r["version"]}
                 for r in db.execute("SELECT * FROM office_settings")}
     options = {
-        "courses": rows(db, "SELECT id,title FROM courses ORDER BY title"),
-        "lessons": rows(db, "SELECT l.id,c.title || ' / ' || l.title AS title FROM lessons l JOIN courses c ON c.id=l.course_id ORDER BY l.id"),
-        "groups": rows(db, "SELECT id, name AS title FROM user_groups ORDER BY name"),
-        "products": rows(db, "SELECT id,title FROM products ORDER BY title"),
+        **process_options(db),
         "custom": custom_values(db, uid),
         "orders": rows(db,"SELECT id,number AS title FROM orders WHERE user_id=? ORDER BY id DESC",(uid,)),
         "purchases": rows(db,"SELECT p.id,t.title FROM purchases p JOIN products t ON t.id=p.product_id WHERE p.user_id=? ORDER BY p.id DESC",(uid,)),

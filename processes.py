@@ -12,6 +12,8 @@ TRIGGERS = {"user":{"manual","registered","order-created","paid","purchased","an
 TYPES = {"task","message","add-group","remove-group","grant-lesson","order-status","purchase-access","condition","delay","wait","end"}
 LABELS = {"task":"Создана задача","message":"Сообщение в журнале доставки","add-group":"Добавлен в группу",
           "remove-group":"Исключён из группы","grant-lesson":"Выдан доступ к уроку","end":"Завершён"}
+TYPES.add("subprocess")
+OUTCOMES = {"neutral": "Нейтральное", "positive": "Положительное", "negative": "Отрицательное"}
 IDENT = re.compile(r"[a-zA-Z0-9_-]{1,48}")
 
 
@@ -48,6 +50,12 @@ def validate_graph(db, graph):
                 raise RequestError(422,"Проверьте положение блока на схеме.")
         nodes[n["id"]]=n
         value=n.get("value")
+        if kind == "end":
+            if n.get("outcome", "neutral") not in tuple(OUTCOMES) or not isinstance(n.get("title", ""), str) or len(n.get("title", "")) > 100:
+                raise RequestError(422, "Проверьте название и результат завершения.")
+        if kind == "subprocess":
+            if type(value) is not int or not 1 <= value < 2**63 or not isinstance(n.get("exits"), dict) or not n["exits"]:
+                raise RequestError(422, "Выберите подпроцесс и соедините его выходы.")
         if kind in ("task","message") and (not isinstance(value,str) or not value.strip() or len(value)>(240 if kind=="task" else 4000)):
             raise RequestError(422,"Заполните текст операции допустимой длины.")
         if kind in ("add-group","remove-group","grant-lesson"):
@@ -82,18 +90,70 @@ def validate_graph(db, graph):
         if key in visited:
             return
         n=nodes[key]
-        for field in edges(n):
-            visit(n.get(field),path|{key})
+        for target in destinations(n):
+            visit(target,path|{key})
         visited.add(key)
     visit(graph.get("start"),set())
     if len(visited)!=len(nodes):
         raise RequestError(422,"Соедините все блоки с началом схемы.")
 
 
-def edges(n):
-    if n["type"]=="condition":
-        return ("yes","no")
-    return () if n["type"]=="end" else ("next",)
+def destinations(node):
+    if node["type"] == "subprocess":
+        return node["exits"].values()
+    if node["type"] == "condition":
+        return (node.get("yes"), node.get("no"))
+    return () if node["type"] == "end" else (node.get("next"),)
+
+
+def finishes(graph):
+    return [{"id": n["id"], "title": n.get("title") or n["id"], "outcome": n.get("outcome", "neutral")}
+            for n in graph["nodes"] if n["type"] == "end"]
+
+
+def template_options(db):
+    result = []
+    for row in db.execute("""SELECT o.id,o.title,d.graph FROM process_designs d JOIN office_records o ON o.id=d.process_id
+                             WHERE d.published=0 AND d.trigger='manual' ORDER BY o.title"""):
+        graph = json.loads(row["graph"])
+        if not graph.get("group"):
+            result.append({"id": row["id"], "title": row["title"], "object": graph.get("object", "user"),
+                           "finishes": finishes(graph)})
+    return result
+
+
+def subplans(db, root, candidate=None):
+    """Freeze each referenced version once, with a bound on the expanded call tree."""
+    plans = {}
+    calls = 0
+
+    def visit(model, ancestors):
+        nonlocal calls
+        graph = model["graph"]
+        for node in graph["nodes"]:
+            if node["type"] != "subprocess":
+                continue
+            pid = node["value"]
+            calls += 1
+            if pid in ancestors:
+                raise RequestError(422, "Обнаружена циклическая ссылка между процессами.")
+            if len(ancestors) >= 8 or calls > 128:
+                raise RequestError(422, "Схема превышает 8 уровней вложенности или 128 вызовов.")
+            key = str(pid)
+            if key not in plans:
+                plans[key] = candidate if candidate and candidate["process_id"] == pid else design(db, pid)
+            child = plans[key]
+            child_graph = child["graph"]
+            if child["published"] or child["trigger"] != "manual" or child_graph.get("group"):
+                raise RequestError(422, "Подпроцесс №%d должен быть отключён, с ручным запуском и без входного условия." % pid)
+            if child_graph.get("object", "user") not in ("user", graph.get("object", "user")):
+                raise RequestError(422, "Несовместимый тип объекта подпроцесса №%d." % pid)
+            if set(node["exits"]) != {f["id"] for f in finishes(child_graph)}:
+                raise RequestError(422, "Выходы в процессе №%d должны соответствовать завершениям подпроцесса №%d." % (model["process_id"], pid))
+            visit(child, ancestors | {pid})
+
+    visit(root, {root["process_id"]})
+    return plans
 
 
 def save_design(db,pid,body):
@@ -104,6 +164,12 @@ def save_design(db,pid,body):
     validate_graph(db,body["graph"])
     if not isinstance(body["trigger"],str) or body["trigger"] not in TRIGGERS[body["graph"].get("object","user")] or type(body["published"]) is not bool:
         raise RequestError(422,"Проверьте параметры запуска.")
+    candidate = dict(body, process_id=pid)
+    subplans(db, candidate)
+    # A template can be shared. Validate its callers before replacing their dependency.
+    for row in db.execute("""SELECT process_id FROM process_designs WHERE process_id<>? AND EXISTS
+            (SELECT 1 FROM json_each(graph,'$.nodes') WHERE json_extract(value,'$.type')='subprocess')""", (pid,)):
+        subplans(db, design(db, row[0]), candidate)
     db.execute("""INSERT INTO process_designs VALUES(?,?,?,?,?)
         ON CONFLICT(process_id) DO UPDATE SET version=excluded.version,trigger=excluded.trigger,
         published=excluded.published,graph=excluded.graph""",(pid,old["version"]+1,body["trigger"],body["published"],json.dumps(body["graph"])))
@@ -164,6 +230,33 @@ def step(db,run,node,now,preview):
     return nxt,due,detail
 
 
+def subprocess_step(db, run, node, now, preview):
+    child = db.execute("SELECT id,status,finish_node,error FROM process_runs WHERE parent_run_id=? AND parent_node=?",
+                       (run["id"], node["id"])).fetchone()
+    if child is None:
+        root_id = run["root_run_id"] or run["id"]
+        plans = db.execute("SELECT subplans FROM process_runs WHERE id=?", (root_id,)).fetchone()[0]
+        model = json.loads(plans)[str(node["value"])]
+        obj = run["user_id"] if model["graph"].get("object", "user") == "user" else run["object_id"]
+        child_id = insert_run(db, model, run["user_id"], obj, "subprocess",
+                              "subprocess:%d:%s" % (run["id"], node["id"]), now,
+                              parent=run["id"], node=node["id"], root=root_id)
+        advance(db, child_id, now, preview)
+        child = db.execute("SELECT id,status,finish_node,error FROM process_runs WHERE id=?", (child_id,)).fetchone()
+    label = "Подпроцесс №%d · запуск №%d" % (node["value"], child["id"])
+    if child["status"] in ("failed", "cancelled"):
+        raise RequestError(409, label + " · " + (child["error"] or "Остановлен"))
+    if child["status"] == "done":
+        finish = child["finish_node"]
+        return node["exits"][finish], None, label + " · завершение " + finish
+    return node["id"], None, label + " · ожидание"
+
+
+def wake_parent(db, run, now):
+    db.execute("""UPDATE process_runs SET due=? WHERE id=? AND status='waiting' AND cursor=?""",
+               (now, run["parent_run_id"], run["parent_node"]))
+
+
 def advance(db,rid,now,preview=False):
     run=db.execute("SELECT * FROM process_runs WHERE id=?",(rid,)).fetchone()
     nodes={n["id"]:n for n in json.loads(run["graph"])["nodes"]}
@@ -171,19 +264,35 @@ def advance(db,rid,now,preview=False):
     while cursor:
         n=nodes[cursor]
         try:
-            nxt,due,detail=step(db,run,n,now,preview)
+            if n["type"] == "subprocess":
+                nxt,due,detail = subprocess_step(db,run,n,now,preview)
+            else:
+                nxt,due,detail=step(db,run,n,now,preview)
         except RequestError as error:
             db.execute("UPDATE process_runs SET status='failed',error=?,due=NULL WHERE id=?",(str(error),rid))
+            wake_parent(db, run, now)
             return
         repeated_wait = n["type"]=="wait" and due is not None and db.execute(
             "SELECT 1 FROM process_steps WHERE run_id=? AND node=? AND result='Ожидание условия'",(rid,cursor)).fetchone()
         if not repeated_wait:
             db.execute("INSERT INTO process_steps(run_id,node,result,occurred) VALUES(?,?,?,?)",(rid,cursor,detail,now))
-        status="waiting" if due is not None else "running" if nxt else "done"
-        db.execute("UPDATE process_runs SET cursor=?,due=?,status=? WHERE id=?",(nxt,due,status,rid))
-        if due is not None:
+        waiting = due is not None or (n["type"] == "subprocess" and nxt == cursor)
+        status="waiting" if waiting else "running" if nxt else "done"
+        db.execute("UPDATE process_runs SET cursor=?,due=?,status=?,finish_node=? WHERE id=?",
+                   (nxt,due,status,cursor if status=="done" else None,rid))
+        if status == "done":
+            wake_parent(db, run, now)
+        if waiting:
             break
         cursor=nxt
+
+
+def insert_run(db, model, uid, obj, source, key, now, plans=None, parent=None, node=None, root=None):
+    graph = model["graph"]
+    return db.execute("""INSERT INTO process_runs(process_id,user_id,source,event_key,version,graph,object_id,cursor,
+        status,created,parent_run_id,parent_node,root_run_id,subplans) VALUES(?,?,?,?,?,?,?,?,'running',?,?,?,?,?)""",
+        (model["process_id"], uid, source, key, model["version"], json.dumps(graph), obj, graph["start"],
+         now, parent, node, root, json.dumps(plans or {}))).lastrowid
 
 
 def launch(db,pid,uid,key=None,source="manual",preview=False,object_id=None):
@@ -207,17 +316,30 @@ def launch(db,pid,uid,key=None,source="manual",preview=False,object_id=None):
         if row["user_id"]!=uid:
             raise RequestError(422,"Выберите объект текущего ученика.")
     now=int(time.time())
-    inserted=db.execute("""INSERT INTO process_runs(process_id,user_id,source,event_key,version,graph,object_id,cursor,status,created)
-        VALUES(?,?,?,?,?,?,?,?,'running',?)""",
-        (pid,uid,source,key,model["version"],json.dumps(graph),object_id,graph["start"],now))
-    advance(db,inserted.lastrowid,now,preview)
-    return inserted.lastrowid
+    rid = insert_run(db, model, uid, object_id, source, key, now, subplans(db, model))
+    advance(db, rid, now, preview)
+    return rid
 
 
 def run_detail(db,rid):
-    r=db.execute("""SELECT id,user_id,source,status,due,error,version,created,object_id,
+    r=db.execute("""SELECT id,process_id,user_id,source,status,due,error,version,created,object_id,parent_run_id,parent_node,finish_node,graph,
         coalesce(json_extract(graph,'$.object'),'user') object_type FROM process_runs WHERE id=?""",(rid,)).fetchone()
-    return dict(r,steps=[dict(s) for s in db.execute("SELECT node,result,occurred FROM process_steps WHERE run_id=? ORDER BY id",(rid,))])
+    info = dict(r)
+    graph = json.loads(info.pop("graph"))
+    info["finish"] = next((f for f in finishes(graph) if f["id"] == info["finish_node"]), None)
+    return dict(info, steps=[dict(s) for s in db.execute("SELECT node,result,occurred FROM process_steps WHERE run_id=? ORDER BY id",(rid,))],
+                children=[run_detail(db, child[0]) for child in db.execute(
+                    "SELECT id FROM process_runs WHERE parent_run_id=? ORDER BY id", (rid,))])
+
+
+def cancel(db, pid, rid):
+    run = db.execute("SELECT * FROM process_runs WHERE id=? AND process_id=? AND status='waiting'", (rid,pid)).fetchone()
+    if not run:
+        raise RequestError(409, "Этот запуск уже не ожидает продолжения.")
+    db.execute("""WITH RECURSIVE tree(id) AS (SELECT ? UNION ALL SELECT r.id FROM process_runs r JOIN tree t ON r.parent_run_id=t.id)
+                  UPDATE process_runs SET status='cancelled',due=NULL WHERE id IN (SELECT id FROM tree) AND status='waiting'""", (rid,))
+    wake_parent(db, run, int(time.time()))
+    return run_detail(db,rid)
 
 
 def event(db,trigger,uid,event_id):
@@ -229,7 +351,8 @@ def event(db,trigger,uid,event_id):
 
 def tick(db):
     now=int(time.time())
-    ready="""SELECT r.id FROM process_runs r LEFT JOIN process_designs d ON d.process_id=r.process_id
+    ready="""SELECT r.id FROM process_runs r LEFT JOIN process_runs root ON root.id=r.root_run_id
+        LEFT JOIN process_designs d ON d.process_id=coalesce(root.process_id,r.process_id)
         WHERE r.status='waiting' AND r.due<=? AND coalesce(d.published,1)=1 ORDER BY r.due,r.id"""
     if not db.execute(ready+" LIMIT 1",(now,)).fetchone():
         return

@@ -88,6 +88,39 @@ class AccessTests(unittest.TestCase):
         self.assertEqual(a("/api/learn")[0],401)
         self.assertEqual(b("/api/learn")[0],200)
 
+    def test_employee_grants_are_individual_and_live(self):
+        from role_api import read as role_read
+        with self.db:
+            auth.put_account(self.db,"observer@example.test","test-pass-12345","manager")
+            def session(name,password):
+                return auth.login(self.db,{"login":name,"password":password},None).split(";",1)[0]
+            observer=session("observer@example.test","test-pass-12345")
+            original=session(self.accounts["manager"]["login"],self.accounts["manager"]["password"])
+            admin={"role":"admin"}
+            account=lambda cookie: auth.identity(self.db,cookie)
+            aid=account(observer)["id"]
+            settings=f"/api/accounts/{aid}/permissions"
+            values={"permissions":["tasks.view","processes.history"],"version":0}
+            role_write(self.db,admin,"PUT",settings,values)
+            self.assertEqual(set(role_read(self.db,account(observer),"/api/desk")["permissions"]),set(values["permissions"]))
+            self.assertIn("processes.run",account(original)["permissions"])
+            for path in ("/api/desk/objects/1","/api/desk/users/1/card","/api/desk/designer","/api/accounts"):
+                with self.assertRaises(RequestError) as err:
+                    role_read(self.db,account(observer),path)
+                self.assertEqual(err.exception.status,403)
+            with self.assertRaises(RequestError) as err:
+                role_write(self.db,account(observer),"PUT",settings,values)
+            self.assertEqual(err.exception.status,403)
+            with self.assertRaises(RequestError) as err:
+                role_write(self.db,admin,"PUT",settings,values)
+            self.assertEqual(err.exception.status,409)
+            role_write(self.db,admin,"PUT",settings,{"version":1,"permissions":[]})
+            self.assertEqual(role_read(self.db,account(observer),"/api/desk"),
+                             {"users":[],"processes":[],"tasks":[],"permissions":[]})
+            with self.assertRaises(RequestError) as err:
+                role_read(self.db,account(observer),f"/api/processes/{self.pid}/runs")
+            self.assertEqual(err.exception.status,403)
+
     def test_branch_wait_retry_snapshot_and_preview(self):
         group=1
         nodes=[{"id":"c","type":"condition","field":"group","value":group,"yes":"m","no":"a"},

@@ -48,9 +48,41 @@
   async function manager() {
     title('Задачи и процессы');
     const data=await api('/api/desk');
-    if(data.processes.length && data.users.length){
+    const can=right=>data.permissions.includes(right);
+    if(can('users.view') && data.users.length){
+      const person=select(data.users.map(u=>[u.id,u.display_name])),panel=el('section');
+      const path=()=>'/api/desk/users/'+person.value;
+      person.addEventListener('change',()=>panel.replaceChildren());
+      content.append(el('h2','Ученики'),field('Список учеников',person));
+      if(can('users.card'))content.append(button('Карточка ученика',async()=>{
+        const url=path();
+        try{
+          const user=await api(url+'/card');
+          if(url===path())panel.replaceChildren(el('h3',user.display_name),el('p',user.email),el('p',user.phone));
+        }catch(e){say(e.message);}
+      }));
+      if(can('users.groups'))content.append(button('Группы ученика',async()=>{
+        const url=path();
+        try{
+          const {groups}=await api(url+'/groups');
+          if(url!==path())return;
+          const group=select(groups.map(g=>[g.id,g.name])),member=input('checkbox');
+          const sync=()=>{member.checked=Boolean(groups.find(g=>g.id===Number(group.value))?.member);};
+          group.addEventListener('change',sync);sync();
+          const f=form('Сохранить участие',async()=>{
+            const id=Number(group.value),value=member.checked;
+            await api(url+'/groups/'+id,'PUT',{member:value});
+            groups.find(g=>g.id===id).member=value;say('Участие в группе сохранено.');
+          },say);
+          f.prepend(field('Группа ученика',group),field('Состоит в группе',member));panel.replaceChildren(f);
+        }catch(e){say(e.message);}
+      }));
+      content.append(panel);
+    }
+    const enabled=data.processes.filter(p=>p.published);
+    if(can('processes.run') && enabled.length && data.users.length){
       const person=select(data.users.map(u=>[u.id,u.display_name]));
-      const process=select(data.processes.map(p=>[p.id,p.title]));
+      const process=select(enabled.map(p=>[p.id,p.title]));
       const obj=window.CabinetControls.objectPicker(person,()=>data.processes.find(p=>p.id===Number(process.value)).object_type,say);
       process.addEventListener('change',obj.refresh);
       let key=crypto.randomUUID();
@@ -61,9 +93,35 @@
       f.addEventListener('change',()=>{key=crypto.randomUUID();});
       f.prepend(field('Процесс',process),field('Ученик',person),obj.label);content.append(f);
     }
+    if((can('processes.design')||can('processes.history')) && data.processes.length){
+      const choice=select(data.processes.map(p=>[p.id,p.title]));
+      const panel=el('section');
+      choice.addEventListener('change',()=>panel.replaceChildren());
+      content.append(field('Схема процесса',choice));
+      if(can('processes.design'))content.append(button('Конструктор процесса',async()=>{
+        try{
+          const state=await api('/api/desk/designer');
+          await window.ProcessBuilder.editor(panel,{id:Number(choice.value)},state,{profile:{id:data.users[0]?.id}});
+        }catch(e){say(e.message);}
+      }));
+      if(can('processes.history'))content.append(button('История запусков',async()=>{
+        try{
+          const result=await api('/api/processes/'+choice.value+'/runs');
+          panel.replaceChildren(...result.runs.map(r=>window.ProcessBuilder.history(r,data.users,can('processes.stop'),say)));
+          if(!result.runs.length)panel.append(el('p','Запусков пока нет.'));
+        }catch(e){say(e.message);}
+      }));
+      content.append(panel);
+    }
+    if(!data.permissions.length)content.append(el('p','Доступ к рабочим разделам ещё не назначен.'));
+    if(!can('tasks.view'))return;
     content.append(el('h2','Задачи'));
     if(!data.tasks.length)content.append(el('p','Задач пока нет.'));
     for(const t of data.tasks){
+      if(!can('tasks.edit')){
+        content.append(el('h3',t.title),el('p',t.display_name+' · '+t.status));
+        continue;
+      }
       const st=select(['В очереди','В работе','Готова'].map(s=>[s,s]),t.status);
       const f=form('Сохранить',async()=>{
         await api('/api/desk/tasks/'+t.id,'PATCH',{status:st.value});say('Статус задачи сохранён.');
@@ -86,7 +144,28 @@
     },say);
     f.prepend(field('Email',email),field('Новый пароль',pw),field('Роль',role),personField);
     content.append(f,el('h2','Пользователи с доступом'));
-    list.accounts.forEach(a=>content.append(el('p',a.login+' · '+roles[a.role])));
+    list.accounts.forEach(a=>{
+      if(a.role!=='manager'){content.append(el('p',a.login+' · '+roles[a.role]));return;}
+      const card=el('details'),checks=new Map();
+      card.append(el('summary',a.login+' · '+roles[a.role]+' · Права'));
+      const editor=form('Сохранить права',async()=>{
+        const permissions=[...checks].filter(([,box])=>box.checked).map(([key])=>key);
+        const saved=await api('/api/accounts/'+a.id+'/permissions','PUT',{permissions,version:a.permissions_version});
+        a.permissions_version=saved.version;say('Права сохранены для '+a.login+'.');
+      },say);
+      for(const [key,label] of Object.entries(list.permissions)){
+        const box=input('checkbox');box.checked=a.permissions.includes(key);checks.set(key,box);
+        box.addEventListener('change',()=>{
+          const dependency=list.requires[key];
+          if(box.checked && dependency)checks.get(dependency).checked=true;
+          if(!box.checked)for(const [other,needs] of Object.entries(list.requires)){
+            if(needs===key)checks.get(other).checked=false;
+          }
+        });
+        editor.insertBefore(field(label,box),editor.lastElementChild);
+      }
+      card.append(editor);content.append(card);
+    });
   }
   async function start(){
     let a;
