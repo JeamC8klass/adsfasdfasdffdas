@@ -1,0 +1,1055 @@
+{
+  "tabs": {
+    "profile": {
+      "title": "Профиль",
+      "path": "/user/control/user/update/id/{id}"
+    },
+    "groups": {
+      "title": "Группы",
+      "path": "/user/control/user/update/id/{id}/part/groups"
+    },
+    "trainings": {
+      "title": "Список тренингов",
+      "path": "/teach/control/stat/user/id/{id}"
+    },
+    "assignments": {
+      "title": "Последние ответы пользователя",
+      "path": "/teach/control/stat/userComments/id/{id}",
+      "empty": "Ответов пока нет."
+    },
+    "emails": {
+      "title": "Письма",
+      "path": "/notifications/control/messages/user/id/{id}",
+      "empty": "В истории тестового пользователя пока нет писем."
+    },
+    "surveys": {
+      "title": "Анкеты",
+      "path": "/user/control/user/surveys/id/{id}",
+      "empty": "Ответов на анкеты пока нет."
+    },
+    "webinars": {
+      "title": "Вебинары",
+      "path": "/user/control/user/commentsWebinar/id/{id}",
+      "webinars": [
+        {
+          "key": "launch-0",
+          "title": "Вебинар. Запуск №0 (2024-11-01 09:53:02)"
+        },
+        {
+          "key": "launch-1",
+          "title": "Вебинар. Запуск №1 (2024-11-01 10:02:00)"
+        }
+      ],
+      "prompt": "Выберите вебинар из списка",
+      "empty": "У тестового пользователя нет записей об участии в этом вебинаре."
+    },
+    "tests": {
+      "title": "Тестирования",
+      "path": "/user/control/user/questionary/userId/{id}",
+      "tests": [
+        {
+          "key": "module-one",
+          "title": "Промежуточная аттестация по итогам 1 модуля"
+        },
+        {
+          "key": "module-two-lesson-one",
+          "title": "Модуль 2 Урок 1",
+          "example": [
+            {
+              "question": "Что вы запишете после занятия, чтобы продолжить работу на следующей встрече?",
+              "answer": "Следующий шаг и дату встречи."
+            }
+          ]
+        },
+        {
+          "key": "education",
+          "title": "Проблемы современного образования"
+        }
+      ],
+      "empty": "У тестового пользователя нет результатов по этому тестированию."
+    },
+    "quality": {
+      "title": "Контроль качества",
+      "path": "/teach/control/stat/userTrainingFeedback/userId/{id}",
+      "empty": "Для данного набора фильтров не найдено отзывов."
+    }
+  },
+  "modules": {
+    "site": {
+      "title": "Сайт",
+      "items": [
+        {
+          "title": "Страницы",
+          "view": "site-pages",
+          "path": "/pl/cms/page"
+        },
+        {
+          "title": "Виджеты",
+          "view": "widgets",
+          "path": "/cms/control/xdget"
+        },
+        {
+          "title": "Вебинары",
+          "view": "live",
+          "path": "/pl/webinar/control/index"
+        },
+        {
+          "title": "Трафик",
+          "view": "traffic",
+          "path": "/pl/metrika/traffic"
+        },
+        {
+          "title": "Витрина курсов",
+          "view": "showcase",
+          "path": "/showcase/settings"
+        }
+      ]
+    },
+    "teach": {
+      "title": "Обучение",
+      "items": [
+        {
+          "title": "Тренинги",
+          "view": "courses",
+          "path": "/teach/control/stream"
+        },
+        {
+          "title": "Расписание",
+          "view": "schedule",
+          "path": "/pl/teach/control/schedule"
+        },
+        {
+          "title": "Лента ответов",
+          "view": "answers",
+          "path": "/teach/control/answers/unanswered"
+        },
+        {
+          "title": "Тестирования",
+          "view": "test-list",
+          "path": "/pl/teach/questionary"
+        },
+        {
+          "title": "Дипломы",
+          "view": "diplomas",
+          "path": "/pl/teach/control/diploma"
+        },
+        {
+          "title": "Цели",
+          "view": "goals",
+          "path": "/pl/teach/goal"
+        },
+        {
+          "title": "Контроль качества",
+          "view": "quality-all",
+          "path": "/teach/control/stat/userTrainingFeedback"
+        }
+      ]
+    },
+    "users": {
+      "title": "Ученики",
+      "items": [
+        {
+          "title": "Пользователи",
+          "view": "user-list",
+          "path": "/pl/user/user/index"
+        },
+        {
+          "title": "Звонки и встречи",
+          "view": "contacts",
+          "path": "/pl/user/contact/index"
+        },
+        {
+          "title": "Анкеты",
+          "view": "forms",
+          "path": "/user/control/survey/index"
+        },
+        {
+          "title": "Дашборды",
+          "view": "dashboards",
+          "path": "/pl/logic/funnel"
+        },
+        {
+          "title": "Воронки",
+          "view": "funnels",
+          "path": "/chtm/app/explorer/builder?skipPage=1"
+        },
+        {
+          "title": "Статистика",
+          "view": "user-stat",
+          "path": "/user/control/user/statistic"
+        },
+        {
+          "title": "Настройки",
+          "view": "user-settings",
+          "path": "/pl/user/settings"
+        },
+        {
+          "title": "Склейка пользователей",
+          "view": "merge-users",
+          "path": "/pl/gluing/migration/index"
+        }
+      ]
+    },
+    "crm": {
+      "title": "CRM",
+      "items": [
+        {
+          "title": "Доска заказов",
+          "view": "deals-board",
+          "path": "/pl/tasks/task/kanban/deals"
+        },
+        {
+          "title": "Доска задач",
+          "view": "tasks-board",
+          "path": "/pl/tasks/task/kanban/tasks/kanban"
+        },
+        {
+          "title": "Список задач",
+          "view": "task-list",
+          "path": "/pl/tasks/task/kanban/tasks/list"
+        },
+        {
+          "title": "Процессы",
+          "view": "processes",
+          "path": "/pl/tasks/mission/index"
+        },
+        {
+          "title": "Воронки",
+          "view": "funnels",
+          "path": "/chtm/app/explorer/builder?skipPage=1"
+        },
+        {
+          "title": "Статистика",
+          "view": "task-stat",
+          "path": "/pl/tasks/task/stat"
+        },
+        {
+          "title": "Список",
+          "view": "mytasks",
+          "path": "/pl/tasks/task/my"
+        },
+        {
+          "title": "Обучение по CRM",
+          "view": "crm-training",
+          "path": "/getsystem"
+        }
+      ]
+    },
+    "messages": {
+      "title": "Сообщения",
+      "items": [
+        {
+          "title": "Helpdesk",
+          "view": "helpdesk",
+          "path": "/pl/helpdesk/helpdesk"
+        },
+        {
+          "title": "Входящие",
+          "view": "inbox",
+          "path": "/pl/tasks/resp?filter%5Bobject_type_id%5D=55"
+        },
+        {
+          "title": "Рассылки",
+          "view": "mailing-list",
+          "path": "/notifications/control/mailings"
+        },
+        {
+          "title": "Настройки",
+          "view": "mail-settings",
+          "path": "/pl/notifications/control/account-settings"
+        },
+        {
+          "title": "Шаблоны",
+          "view": "templates",
+          "path": "/pl/notifications/control/mailings/templates-list"
+        },
+        {
+          "title": "VK",
+          "view": "vk",
+          "path": "/pl/vk/control/themes"
+        },
+        {
+          "title": "WhatsApp",
+          "view": "whatsapp",
+          "path": "/pl/whatsapp/control/bots"
+        },
+        {
+          "title": "Telegram",
+          "view": "telegram",
+          "path": "/pl/telegram/control/bots"
+        },
+        {
+          "title": "Max",
+          "view": "max",
+          "path": "/pl/max/control/bots"
+        },
+        {
+          "title": "Viber",
+          "view": "viber",
+          "path": "/pl/viber/control/bots"
+        },
+        {
+          "title": "Instagram*",
+          "view": "instagram",
+          "path": "/pl/instagram/control/bots"
+        }
+      ]
+    },
+    "sales": {
+      "title": "Продажи",
+      "items": [
+        {
+          "title": "Доска заказов",
+          "view": "deals-board",
+          "path": "/pl/tasks/task/kanban/deals"
+        },
+        {
+          "title": "Список заказов",
+          "view": "orders",
+          "path": "/sales/default/deals"
+        },
+        {
+          "title": "Продукты",
+          "view": "products",
+          "path": "/pl/sales/product/index"
+        },
+        {
+          "title": "Партнерская программа",
+          "view": "partners",
+          "path": "/sales/control/participant"
+        },
+        {
+          "title": "Статистика",
+          "view": "sales-stat",
+          "path": "/pl/sales/dealstat/index"
+        },
+        {
+          "title": "Мои покупки",
+          "view": "my-purchases",
+          "path": "/sales/control/userProduct/my"
+        },
+        {
+          "title": "Промоакции",
+          "view": "promos",
+          "path": "/pl/sales/promo"
+        },
+        {
+          "title": "Потоки",
+          "view": "streams",
+          "path": "/pl/sales/stream/stream-stat"
+        }
+      ]
+    },
+    "apps": {
+      "title": "Apps",
+      "items": [
+        {
+          "title": "Приложение",
+          "view": "app-school",
+          "path": "/pl/chatium/school/enter"
+        },
+        {
+          "title": "Чаты",
+          "view": "chats",
+          "path": "/pl/chatium/course/index"
+        },
+        {
+          "title": "Воронки",
+          "view": "funnels",
+          "path": "/chtm/app/explorer/builder?skipPage=1"
+        },
+        {
+          "title": "Рекламный модуль",
+          "view": "ads",
+          "path": "/chtm/app/gcads"
+        }
+      ]
+    },
+    "account": {
+      "title": "Профиль",
+      "items": [
+        {
+          "title": "Профиль",
+          "tab": "profile"
+        }
+      ]
+    },
+    "notifications": {
+      "title": "Уведомления",
+      "items": []
+    }
+  },
+  "pages": {
+    "site-pages": {
+      "title": "Управление сайтом",
+      "path": "/pl/cms/page",
+      "coverage": "local"
+    },
+    "widgets": {
+      "title": "Виджеты",
+      "path": "/cms/control/xdget",
+      "aliases": ["/pl/lite/widget"],
+      "columns": [
+        "ID",
+        "Название",
+        "Теги"
+      ],
+      "empty": "В локальном наборе данных записей нет.",
+      "coverage": "local",
+      "office": "records"
+    },
+    "live": {
+      "title": "Вебинары",
+      "path": "/pl/webinar/control/index",
+      "coverage": "local-simulation",
+      "office": "records"
+    },
+    "traffic": {
+      "title": "Трафик",
+      "path": "/pl/metrika/traffic",
+      "coverage": "local",
+      "office": "report"
+    },
+    "showcase": {
+      "title": "Витрина курсов",
+      "path": "/showcase/settings",
+      "coverage": "local",
+      "office": "settings"
+    },
+    "courses": {
+      "title": "Список тренингов",
+      "path": "/teach/control/stream",
+      "coverage": "local"
+    },
+    "schedule": {
+      "title": "Актуальные события",
+      "path": "/pl/teach/control/schedule",
+      "columns": [
+        "Статус",
+        "Урок",
+        "Учитель"
+      ],
+      "empty": "В локальном наборе данных записей нет.",
+      "coverage": "local",
+      "office": "records"
+    },
+    "answers": {
+      "title": "Лента ответов",
+      "path": "/teach/control/answers/unanswered",
+      "coverage": "local",
+      "office": "records"
+    },
+    "test-list": {
+      "title": "Тестирования",
+      "path": "/pl/teach/questionary",
+      "columns": [
+        "ID",
+        "Название",
+        "Теги",
+        "Кол-во ответов",
+        "Сводная по ответам"
+      ],
+      "empty": "В локальном наборе данных записей нет.",
+      "coverage": "local",
+      "office": "records"
+    },
+    "diplomas": {
+      "title": "Дипломы",
+      "path": "/pl/teach/control/diploma",
+      "columns": [
+        "ID",
+        "Название",
+        "Выдано"
+      ],
+      "empty": "В локальном наборе данных записей нет.",
+      "coverage": "local",
+      "office": "records"
+    },
+    "goals": {
+      "title": "Цели",
+      "path": "/pl/teach/goal",
+      "columns": [
+        "ID",
+        "Название",
+        "Записей",
+        "Создан"
+      ],
+      "empty": "В локальном наборе данных записей нет.",
+      "coverage": "local",
+      "office": "records"
+    },
+    "quality-all": {
+      "title": "Контроль качества",
+      "path": "/teach/control/stat/userTrainingFeedback",
+      "coverage": "local",
+      "office": "records"
+    },
+    "user-list": {
+      "title": "Пользователи",
+      "path": "/pl/user/user/index",
+      "columns": [
+        "Аватар",
+        "Отображаемое имя",
+        "Email",
+        "Тип",
+        "Статус",
+        "Статус эл. адреса",
+        "gc_system_user_utm_source",
+        "gc_system_user_utm_medium",
+        "gc_system_user_utm_campaign",
+        "gc_system_user_utm_term",
+        "gc_system_user_utm_content",
+        "Телефон"
+      ],
+      "type": "users",
+      "coverage": "local"
+    },
+    "contacts": {
+      "title": "Звонки и встречи",
+      "path": "/pl/user/contact/index",
+      "columns": [
+        "#",
+        "Отображаемое имя",
+        "Дата",
+        "Тип",
+        "Суть",
+        "Теги",
+        "Менеджер",
+        "Аудиофайл",
+        "Телефон клиента",
+        "Телефон менеджера"
+      ],
+      "empty": "В локальном наборе данных записей нет.",
+      "coverage": "local"
+    },
+    "new-contact": {
+      "title": "Новый звонок или встреча",
+      "path": "/user/control/contact/new",
+      "coverage": "local"
+    },
+    "forms": {
+      "title": "Анкеты",
+      "path": "/user/control/survey/index",
+      "columns": [
+        "Id",
+        "Название",
+        "Тип анкеты",
+        "Статус",
+        "Ответы"
+      ],
+      "empty": "В локальном наборе данных записей нет.",
+      "coverage": "local",
+      "office": "records"
+    },
+    "dashboards": {
+      "title": "Дашборды",
+      "path": "/pl/logic/funnel",
+      "columns": [
+        "ID",
+        "Теги",
+        "Название",
+        "Актуальность"
+      ],
+      "empty": "В локальном наборе данных записей нет.",
+      "coverage": "local",
+      "office": "records"
+    },
+    "funnels": {
+      "title": "Воронки",
+      "path": "/chtm/app/explorer/builder?skipPage=1",
+      "coverage": "local",
+      "office": "records"
+    },
+    "user-stat": {
+      "title": "Статистика пользователей",
+      "path": "/user/control/user/statistic",
+      "coverage": "local",
+      "office": "report"
+    },
+    "user-settings": {
+      "title": "Подтверждение Double-Opt-In",
+      "path": "/pl/user/settings",
+      "coverage": "local",
+      "office": "settings"
+    },
+    "merge-users": {
+      "title": "Склейка пользователей",
+      "path": "/pl/gluing/migration/index",
+      "coverage": "local",
+      "office": "report"
+    },
+    "deals-board": {
+      "title": "Доска заказов",
+      "path": "/pl/tasks/task/kanban/deals",
+      "coverage": "local"
+    },
+    "tasks-board": {
+      "title": "Доска задач",
+      "path": "/pl/tasks/task/kanban/tasks/kanban",
+      "coverage": "local"
+    },
+    "task-list": {
+      "title": "Список задач",
+      "path": "/pl/tasks/task/kanban/tasks/list",
+      "coverage": "local"
+    },
+    "processes": {
+      "title": "Бизнес-процессы",
+      "path": "/pl/tasks/mission/index",
+      "columns": [
+        "ID",
+        "Теги",
+        "Название",
+        "Тип объекта",
+        "Создатель",
+        "Когда создавать задачи",
+        "Статус",
+        "Одобрено"
+      ],
+      "empty": "В локальном наборе данных записей нет.",
+      "coverage": "local",
+      "office": "records"
+    },
+    "task-stat": {
+      "title": "Задачи",
+      "path": "/pl/tasks/task/stat",
+      "coverage": "local"
+    },
+    "mytasks": {
+      "title": "Задачи",
+      "path": "/pl/tasks/task/my",
+      "columns": [
+        "ID",
+        "Поставлена",
+        "Клиент",
+        "Объект",
+        "Суть задачи",
+        "Статус",
+        "Отложена до",
+        "Завершить до"
+      ],
+      "empty": "В локальном наборе данных записей нет.",
+      "coverage": "local"
+    },
+    "crm-training": {
+      "title": "Обучение по CRM",
+      "path": "/getsystem",
+      "coverage": "local",
+      "office": "records"
+    },
+    "helpdesk": {
+      "title": "Helpdesk",
+      "path": "/pl/helpdesk/helpdesk",
+      "coverage": "local",
+      "office": "records"
+    },
+    "inbox": {
+      "title": "Входящие",
+      "path": "/pl/tasks/resp?filter%5Bobject_type_id%5D=55",
+      "coverage": "local",
+      "office": "report"
+    },
+    "mailing-list": {
+      "title": "Рассылки",
+      "path": "/notifications/control/mailings",
+      "columns": [
+        "ID",
+        "Автор",
+        "Теги",
+        "Актуальность",
+        "Тип объекта",
+        "Название",
+        "Транспорт",
+        "Категория",
+        "Состояние",
+        "Сообщения",
+        "Статистика"
+      ],
+      "empty": "В локальном наборе данных записей нет.",
+      "coverage": "local",
+      "office": "records"
+    },
+    "mail-settings": {
+      "title": "Настройки",
+      "path": "/pl/notifications/control/account-settings",
+      "coverage": "local",
+      "office": "settings"
+    },
+    "templates": {
+      "title": "Шаблоны",
+      "path": "/pl/notifications/control/mailings/templates-list",
+      "coverage": "local",
+      "office": "records"
+    },
+    "vk": {
+      "title": "VK",
+      "path": "/pl/vk/control/themes",
+      "coverage": "local-simulation",
+      "office": "records"
+    },
+    "whatsapp": {
+      "title": "WhatsApp",
+      "path": "/pl/whatsapp/control/bots",
+      "coverage": "local-simulation",
+      "office": "records"
+    },
+    "telegram": {
+      "title": "Telegram",
+      "path": "/pl/telegram/control/bots",
+      "coverage": "local-simulation",
+      "office": "records"
+    },
+    "max": {
+      "title": "Max",
+      "path": "/pl/max/control/bots",
+      "coverage": "local-simulation",
+      "office": "records"
+    },
+    "viber": {
+      "title": "Viber",
+      "path": "/pl/viber/control/bots",
+      "coverage": "local-simulation",
+      "office": "records"
+    },
+    "instagram": {
+      "title": "Instagram*",
+      "path": "/pl/instagram/control/bots",
+      "coverage": "local-simulation",
+      "office": "records"
+    },
+    "orders": {
+      "title": "Заказы",
+      "path": "/sales/default/deals",
+      "columns": [
+        "№",
+        "Дата создания",
+        "Клиент",
+        "Состав заказа",
+        "Статус",
+        "Стоимость",
+        "Партнер",
+        "Менеджер",
+        "Теги",
+        "gc_system_deal_utm_source",
+        "gc_system_deal_utm_medium",
+        "gc_system_deal_utm_campaign",
+        "gc_system_deal_utm_term",
+        "gc_system_deal_utm_content"
+      ],
+      "coverage": "local"
+    },
+    "products": {
+      "title": "Продукты",
+      "path": "/pl/sales/product/index",
+      "columns": [
+        "ID",
+        "Теги",
+        "Название продукта",
+        "Описание",
+        "Актуальность"
+      ],
+      "coverage": "local"
+    },
+    "partners": {
+      "title": "Партнерская программа",
+      "path": "/sales/control/participant",
+      "columns": [
+        "Отображаемое имя",
+        "Начислено",
+        "Выплачено",
+        "Должны партнеру"
+      ],
+      "empty": "В локальном наборе данных записей нет.",
+      "coverage": "local",
+      "office": "records"
+    },
+    "sales-stat": {
+      "title": "Статистика продаж",
+      "path": "/pl/sales/dealstat/index",
+      "coverage": "local"
+    },
+    "my-purchases": {
+      "title": "Мои покупки",
+      "path": "/sales/control/userProduct/my",
+      "coverage": "local"
+    },
+    "promos": {
+      "title": "Промоакции",
+      "path": "/pl/sales/promo",
+      "columns": [
+        "ID",
+        "Название",
+        "Дата начала",
+        "Дата завершения",
+        "Приоритет",
+        "Кол-во кодов"
+      ],
+      "empty": "В локальном наборе данных записей нет.",
+      "coverage": "local",
+      "office": "records"
+    },
+    "streams": {
+      "title": "Потоки",
+      "path": "/pl/sales/stream/stream-stat",
+      "columns": [
+        "Месяц",
+        "Продукт",
+        "Поток",
+        "Период",
+        "Место",
+        "Заполнено",
+        "Оплат",
+        "Не продано"
+      ],
+      "empty": "В локальном наборе данных записей нет.",
+      "coverage": "local",
+      "office": "records"
+    },
+    "app-school": {
+      "title": "Приложение",
+      "path": "/pl/chatium/school/enter",
+      "coverage": "local-simulation",
+      "office": "settings"
+    },
+    "chats": {
+      "title": "Чаты",
+      "path": "/pl/chatium/course/index",
+      "coverage": "local",
+      "office": "records"
+    },
+    "ads": {
+      "title": "Рекламный модуль",
+      "path": "/chtm/app/gcads",
+      "coverage": "local-simulation",
+      "office": "records"
+    },
+    "certification": {
+      "title": "Запись на аттестацию",
+      "path": "/certification",
+      "coverage": "local"
+    },
+    "school-profile": {
+      "title": "Профиль пользователя",
+      "path": "/lsp/profile",
+      "coverage": "local"
+    },
+    "lesson-signup": {
+      "title": "Заполните данные",
+      "path": "/page0",
+      "coverage": "local"
+    },
+    "public-profile": {
+      "title": "Открытый профиль",
+      "path": "/pl/{id}",
+      "coverage": "local"
+    },
+    "badges": {
+      "title": "Бейджики",
+      "path": "/local/badges",
+      "office": "records",
+      "coverage": "local"
+    },
+    "blog": {
+      "title": "Блог",
+      "path": "/local/blog",
+      "office": "records",
+      "coverage": "local"
+    },
+    "site-settings": {
+      "title": "Настройки сайта",
+      "path": "/local/site-settings",
+      "office": "settings",
+      "coverage": "local"
+    },
+    "appearance": {
+      "title": "Оформление аккаунта",
+      "path": "/local/appearance",
+      "office": "settings",
+      "coverage": "local"
+    },
+    "site-menu": {
+      "title": "Настройки меню",
+      "path": "/local/site-menu",
+      "office": "settings",
+      "coverage": "local"
+    },
+    "checkout": {
+      "title": "Страница оплаты",
+      "path": "/local/checkout",
+      "office": "settings",
+      "coverage": "local"
+    },
+    "public-settings": {
+      "title": "Настроить вид",
+      "path": "/local/public-settings",
+      "office": "settings",
+      "coverage": "local"
+    },
+    "billing": {
+      "title": "Оплата аккаунта",
+      "path": "/local/billing",
+      "office": "report",
+      "coverage": "local-simulation"
+    },
+    "notifications": {
+      "title": "Уведомления",
+      "path": "/local/notifications",
+      "office": "report",
+      "coverage": "local"
+    }
+  },
+  "actions": [
+    {
+      "title": "Создать заказ",
+      "operation": "order-create"
+    },
+    {
+      "title": "Добавить запись анкеты",
+      "operation": "survey"
+    },
+    {
+      "title": "Добавить в группу",
+      "operation": "group-add"
+    },
+    {
+      "title": "Удалить из группы",
+      "operation": "group-remove"
+    },
+    {
+      "title": "Выдать доступ к уроку",
+      "operation": "lesson-grant"
+    },
+    {
+      "title": "Пропустить стоп-урок",
+      "operation": "lesson-skip"
+    },
+    {
+      "title": "Забрать ранее выданный доступ к уроку",
+      "operation": "lesson-revoke"
+    },
+    {
+      "title": "Уведомить партнера",
+      "operation": "partner-notify"
+    },
+    {
+      "title": "Сделать партнером",
+      "operation": "partner-enroll"
+    },
+    {
+      "title": "Закрепить за партнером",
+      "operation": "partner-link"
+    },
+    {
+      "title": "Создать рассылку",
+      "operation": "mail-create"
+    },
+    {
+      "title": "Отправить письмо по рассылке",
+      "operation": "mail-send"
+    },
+    {
+      "title": "Добавить в категорию рассылок",
+      "field": "mail_general",
+      "value": true
+    },
+    {
+      "title": "Удалить из категории рассылок",
+      "field": "mail_general",
+      "value": false
+    },
+    {
+      "title": "Уведомить сотрудника",
+      "operation": "staff-notify"
+    },
+    {
+      "title": "Отправить сообщение",
+      "operation": "message"
+    },
+    {
+      "title": "Отправить facebook сообщение",
+      "operation": "send-facebook"
+    },
+    {
+      "title": "Отправить сообщение в vk",
+      "operation": "send-vk"
+    },
+    {
+      "title": "Отправить сообщение в WhatsApp",
+      "operation": "send-whatsapp"
+    },
+    {
+      "title": "Отправить сообщение в Viber",
+      "operation": "send-viber"
+    },
+    {
+      "title": "Отправить сообщение в Instagram*",
+      "operation": "send-instagram"
+    },
+    {
+      "title": "Отправить сообщение в основной мессенджер",
+      "operation": "send-primary"
+    },
+    {
+      "title": "Сбросить персонального менеджера",
+      "field": "manager",
+      "value": ""
+    },
+    {
+      "title": "Назначить себя персональным менеджером",
+      "field": "manager",
+      "value": "Тестовый администратор"
+    },
+    {
+      "title": "Назначить персонального менеджера",
+      "field": "manager"
+    },
+    {
+      "title": "Выдать пользователю скидку",
+      "operation": "discount"
+    },
+    {
+      "title": "Выдать пользователю диплом",
+      "operation": "diploma"
+    },
+    {
+      "title": "Запустить процесс",
+      "operation": "process"
+    },
+    {
+      "title": "Начислить бонусные рубли",
+      "operation": "bonus-add"
+    },
+    {
+      "title": "Списать бонусные рубли",
+      "operation": "bonus-subtract"
+    },
+    {
+      "title": "Добавить баллы по шкале",
+      "operation": "points"
+    },
+    {
+      "title": "Погасить промокод",
+      "operation": "redeem"
+    },
+    {
+      "title": "Выдать бейджик",
+      "operation": "badge-add"
+    },
+    {
+      "title": "Забрать бейджик",
+      "operation": "badge-remove"
+    },
+    {
+      "title": "Пригласить в чат",
+      "operation": "chat-invite"
+    },
+    {
+      "title": "Изменить значение доп. поля",
+      "operation": "extra"
+    },
+    {
+      "title": "Вызвать url",
+      "operation": "callback"
+    }
+  ]
+}

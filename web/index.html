@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>a.petrov · Профиль пользователя</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/catalog.css">
+  <link rel="stylesheet" href="/workflow.css">
+  <script src="/workflow.js" defer></script>
+  <script src="/catalog.js" defer></script>
+  <link rel="stylesheet" href="/school.css">
+  <script src="/school.js" defer></script>
+  <script src="/controls.js" defer></script>
+  <script src="/processes.js" defer></script>
+  <script src="/office.js" defer></script>
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="glyph-library" aria-hidden="true">
+    <defs>
+      <symbol id="i-person" viewBox="0 0 32 32"><path fill="currentColor" d="M0 31v-4.5c0-2 1.4-3.1 3.1-4l8.6-4.1v-2.5c-.9-1.2-1.4-2.5-1.6-4-.9-.2-1.3-1.4-1.2-2.6.1-.6.3-.9.7-1.1L9.4 6C9.3 2.1 12.1 0 16 0c4.3 0 6.8 2.3 6.6 6l-.2 2.3c.6.3.7.9.7 1.6-.1 1.4-.5 2.2-1.2 2.3-.2 1.4-.8 2.8-1.6 3.7v2.6l8.5 4.1c2 .9 3.2 2.2 3.2 4V31Z"/></symbol>
+      <symbol id="i-search" viewBox="0 0 32 32"><circle cx="13" cy="13" r="9" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="m20 20 9 9" fill="none" stroke="currentColor" stroke-width="3"/></symbol>
+      <symbol id="i-house" viewBox="0 0 32 32"><path fill="currentColor" d="m1 14 15-13 15 13-1.8 2L16 4.9 2.8 16ZM5 15.3 16 6l11 9.3V30H5Zm1-12h4v3L6 10Z"/></symbol>
+      <symbol id="i-teach" viewBox="0 0 32 32"><path fill="currentColor" d="M4 2h24v22H4zm5 23h14l3 5h-2l-3-4H11l-4 4H5z"/><path d="m5 22 7-8 4 2 9-9m-5 1 5-1-1 5" fill="none" stroke="var(--rail,#33485b)" stroke-width="2"/></symbol>
+      <symbol id="i-users" viewBox="0 0 32 32"><g fill="currentColor"><circle cx="16" cy="8" r="6"/><circle cx="6" cy="10" r="4.5"/><circle cx="26" cy="10" r="4.5"/><path d="M7 27c.4-7.5 3.2-12.3 6.6-13.1a7 7 0 0 0 4.8 0C22.3 15.4 24.7 21 25 27l-2 2H9ZM0 23c.5-4.6 2.4-8.1 5.5-9.1a6 6 0 0 0 4.3.3c-2.4 2.7-4.2 7.2-4.4 11.1Z M32 23l-5.3 2.3c-.4-5-1.9-8.2-4.4-11.2 1.4.5 2.6.5 4.2-.1 3.5 1.4 5 5 5.5 9z"/></g></symbol>
+      <symbol id="i-check" viewBox="0 0 32 32"><rect x="2" y="2" width="28" height="28" rx="1" fill="none" stroke="currentColor" stroke-width="2.7"/><path d="m7 17 6 6L26 7" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="2.4"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 32 32"><path d="M1 7h30L16 17ZM1 9l15 10L31 9v16H1z" fill="currentColor"/></symbol>
+      <symbol id="i-sales" viewBox="0 0 32 32"><rect x="2.7" y="2.7" width="26.5" height="26.5" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><path fill="currentColor" d="M5 5.5h22v21H5z"/><circle cx="16" cy="16" r="4.4" fill="none" stroke="var(--rail,#33485b)" stroke-width="1.9"/><path stroke="var(--rail,#33485b)" stroke-width="1.5" d="m16 9 0 3m0 8v3m-7-7h3m8 0h3m-2 5-2.2-2.2m-8-7.8 2 2m6.6 0 2-2m-10.5 10.5 2-2M7 9v5m0 5v5"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 32 32"><rect x="7" y="1" width="18" height="30" rx="2.6" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 2h8l-.8 2h-6.4z" fill="currentColor"/><circle cx="16" cy="27.5" r="1.1" fill="currentColor"/></symbol>
+      <symbol id="i-speaker" viewBox="0 0 32 32"><path fill="currentColor" d="M4 13h5l12-6v18l-12-6H4Zm5 7 4 1.9 1.7 5.1h-3.6z"/><path d="M24 12q3 4 0 8m2-11q5.5 6.5 0 14" fill="none" stroke="currentColor" stroke-width="1.4"/></symbol>
+      <symbol id="i-save" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M2 2h16l4 4v16H2Zm4 1v7h12V3h-2v6H8V3Zm0 11v7h12v-7Z"/></symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24"><path fill="currentColor" d="M14 0 4 13h7l-2 10L21 8h-8z"/></symbol>
+      <symbol id="i-cart" viewBox="0 0 24 24"><path fill="currentColor" d="M1 3h4l1 3h16l-2.4 10H7L4 5H1Zm6 14h13v1H7Z"/><circle fill="currentColor" cx="9" cy="21" r="1.7"/><circle fill="currentColor" cx="18" cy="21" r="1.7"/></symbol>
+      <symbol id="i-history" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" d="M3 11a9 9 0 1 1 4 9m-4-9V4m0 7h7m3-6v7l4 2"/></symbol>
+      <symbol id="i-video" viewBox="0 0 24 24"><path fill="currentColor" d="M1 5h13a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H1Zm16 5 6-4v12l-6-4z"/></symbol>
+      <symbol id="i-write" viewBox="0 0 24 24"><path fill="currentColor" d="m19 1 4 4-3 3-4-4zM4 16 15 5l4 4L8 20l-6 2z"/></symbol>
+      <symbol id="i-receiver" viewBox="0 0 24 24"><path fill="currentColor" d="M5 1 2 3C.5 4.5 2.2 11.4 8.3 17.3c5.7 5.4 11.5 6.6 13.1 5l1.5-2.4-5.5-4.3-2.6 1.9c-2.3-1.1-6.4-5-7.5-7.8l1.9-2.8Z"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path fill="currentColor" d="M10 2c5.3 0 8.8 2.6 8.8 6.6 0 3.9-3.6 6.7-8.8 6.7-1.4 0-2.8-.2-4.1-.6L2 17l.9-4.3A5.8 5.8 0 0 1 .9 8.6C.9 4.6 4.6 2 10 2Zm9.5 7.9c2.3 1 3.6 2.6 3.6 4.8 0 1.4-.6 2.7-1.7 3.7l.8 3.5-3.5-1.8c-.9.3-2.1.4-3.5.4-3.8 0-6.9-1.5-7.8-4 1.1.2 2.1.3 3.2.3 4.5 0 8.2-2.4 8.9-6.9Z"/></symbol>
+    </defs>
+  </svg>
+  <nav class="rail" aria-label="Главное меню">
+    <button class="rail-menu-item account-icon" data-module="account" aria-label="Профиль" title="Профиль"><svg><use href="#i-person"/></svg></button>
+    <button class="rail-menu-item" data-module="search"><svg><use href="#i-search"/></svg><span>Поиск</span></button>
+    <button class="rail-menu-item alerts-icon" data-module="notifications" aria-label="Уведомления" title="Уведомления"><svg><use href="#i-speaker"/></svg></button>
+    <button class="rail-menu-item" data-module="site"><svg><use href="#i-house"/></svg><span>Сайт</span></button>
+    <button class="rail-menu-item" data-module="teach"><svg><use href="#i-teach"/></svg><span class="rail-badge red">317</span><span>Обучение</span></button>
+    <button class="rail-menu-item current" data-module="users"><svg><use href="#i-users"/></svg><span>Ученики</span></button>
+    <button class="rail-menu-item" data-module="crm"><svg><use href="#i-check"/></svg><span>CRM</span></button>
+    <button class="rail-menu-item" data-module="messages"><svg><use href="#i-mail"/></svg><span class="rail-badge green">1</span><span>Сообщения</span></button>
+    <button class="rail-menu-item" data-module="sales"><svg><use href="#i-sales"/></svg><span>Продажи</span></button>
+    <button class="rail-menu-item" data-module="apps"><svg><use href="#i-phone"/></svg><span>Apps</span></button>
+  </nav>
+  <aside id="module-menu" class="module-menu" hidden aria-label="Разделы меню"></aside>
+  <div class="workspace">
+    <div class="billing-banner">
+      <span>Аккаунт оплачен до <span id="paid-until">13 Декабря</span>. После окончания оплаченного периода вы не сможете управлять аккаунтом.</span>
+      <button data-action="billing">Перейти к оплате</button>
+    </div>
+    <main class="page" id="profile-page">
+      <div class="school-name">anofedorenko</div>
+      <nav class="crumbs" aria-label="Навигация"><button class="link" data-action="users">Список пользователей</button></nav>
+      <header class="profile-title">
+        <h1 data-bind="display_name">a.petrov</h1>
+        <div class="primary-actions">
+          <button class="btn" data-action="public-profile"><svg class="icon"><use href="#i-person"/></svg> Открытый профиль</button>
+          <button class="btn btn-blue" data-action="save"><svg class="icon"><use href="#i-save"/></svg> Сохранить</button>
+          <div class="dropdown-wrap"><button class="btn btn-grey" data-action="actions" aria-haspopup="true" aria-expanded="false"><svg class="icon"><use href="#i-bolt"/></svg> Действия <span class="caret"></span></button><div id="actions-menu" class="dropdown-panel" hidden></div></div>
+        </div>
+      </header>
+      <nav class="tabs" aria-label="Вкладки пользователя">
+        <button data-tab="profile" class="active" aria-current="page">Профиль</button>
+        <button data-tab="groups">Группы</button>
+        <button data-tab="trainings">Список тренингов</button>
+        <button data-tab="assignments">Задания</button>
+        <button data-tab="emails">Письма</button>
+        <button data-tab="surveys">Анкеты</button>
+        <button data-tab="webinars">Вебинары</button>
+        <button data-tab="tests">Тестирования</button>
+        <button data-tab="quality">Контроль качества</button>
+      </nav>
+      <div id="profile-body">
+        <div class="cards">
+          <div class="card-column">
+            <details class="card" open>
+              <summary>Информация о пользователе</summary>
+              <div class="card-content">
+                <dl class="info-list">
+                  <dt>Статус</dt><dd><strong>Активен</strong> <span class="tip" title="Статус пользователя">?</span></dd>
+                  <dt>Дата регистрации</dt><dd data-bind="registered_label">Пт 11 Окт 2024</dd>
+                  <dt>Тип регистрации</dt><dd>Приглашен администратором</dd>
+                  <dt>Пригласил пользователей</dt><dd><span class="blue-text" data-bind="invited_count">0</span></dd>
+                  <dt>Последняя активность</dt><dd><span class="blue-text" data-bind="activity_label">Пн 30 Ноя 09:52</span></dd>
+                </dl>
+                <div class="line-control">
+                  <label for="subscription">Статус подписки</label>
+                  <select id="subscription" data-field="subscribe_status">
+                    <option>Все сообщения</option><option>Только уведомления (без рассылок)</option><option selected>Ничего из этого</option>
+                  </select>
+                  <div class="email-warning"><span>Адрес определен неверным автоматически</span><br><span>Пт 27 Фев 02:33</span></div>
+                  <label class="check-label"><input type="checkbox" data-field="sms_disabled"> Запретить все СМС</label>
+                </div>
+                <div class="line-control">
+                  <label for="transport">Основной мессенджер <span class="tip" title="Канал связи с пользователем">?</span></label>
+                  <select id="transport" data-field="main_transport"><option>Автоматический выбор</option></select>
+                </div>
+                <div class="line-control manager">
+                  <label for="manager">Персональный менеджер</label>
+                  <select id="manager" data-field="manager"><option value="">-- не выбрано --</option></select>
+                </div>
+              </div>
+            </details>
+            <details class="card" open><summary>Уточнение о соц. сетях</summary><div class="card-content social-inputs">
+              <label>Facebook<input data-field="facebook"></label><label>Vkontakte<input data-field="vk"></label><label>Yandex ID<input data-field="yandex_id"></label>
+            </div></details>
+            <details class="card"><summary>Группы пользователя</summary><div class="card-content"><button data-tab="groups" class="link">Группы</button></div></details>
+            <details class="card"><summary>Тренинги пользователя</summary><div class="card-content"><button data-tab="trainings" class="link">Список тренингов</button></div></details>
+          </div>
+          <div class="card-column">
+            <details class="card" open><summary>Профиль пользователя</summary><div class="card-content">
+              <div class="identity"><svg aria-hidden="true" class="avatar"><use href="#i-person"/></svg><strong data-bind="display_name">a.petrov</strong></div>
+              <dl class="profile-list">
+                <dt>Эл. почта</dt><dd><button class="email-edit" data-field="email">a.petrov@example.test</button><span class="email-arrow" aria-hidden="true">⌄</span></dd>
+                <dt>Имя</dt><dd><button class="editable" data-field="first_name">изменить</button></dd>
+                <dt>Фамилия</dt><dd><button class="editable" data-field="last_name">изменить</button></dd>
+                <dt>Авто-имя</dt><dd><input type="checkbox" aria-label="Авто-имя" data-field="auto_name" checked></dd>
+                <dt>Телефон</dt><dd><svg class="phone-search" aria-hidden="true"><use href="#i-search"/></svg> <button class="editable" data-field="phone">изменить</button></dd>
+                <dt>Страна</dt><dd><button class="editable has-value" data-field="country">Россия</button></dd>
+                <dt>Город</dt><dd><button class="editable" data-field="city">изменить</button></dd>
+                <dt>Пол</dt><dd><select aria-label="Пол" data-field="gender"><option>Не указан</option><option>Мужской</option><option>Женский</option></select></dd>
+                <dt>WhatsApp</dt><dd>Не подключен</dd>
+                <dt>Max</dt><dd>Не подключен</dd>
+                <dt>Viber</dt><dd>Не подключен</dd>
+                <dt>Instagram</dt><dd>Не подключен</dd>
+                <dt>День рождения</dt><dd><button class="editable" data-field="birth_date">изменить</button></dd>
+                <dt>Примечание</dt><dd><button class="editable" data-field="note">изменить</button> <small>(скрыто от пользователя)</small></dd>
+              </dl>
+            </div></details>
+            <details class="card"><summary>Дополнительные поля</summary><div class="card-content" id="custom-fields">Нет дополнительных полей</div></details>
+            <details class="card" open><summary>Категории рассылок</summary><div class="card-content"><label class="check-label"><input type="checkbox" checked data-field="mail_general"> Общие рассылки</label></div></details>
+          </div>
+          <div class="card-column">
+            <details class="card"><summary>Звонки и встречи</summary><div class="card-content"><div id="calls-list"></div><button class="link" data-action="add-contact">Добавить запись</button></div></details>
+            <details class="card"><summary>Заказы пользователя</summary><div class="card-content" id="orders-list">Нет заказов</div></details>
+          </div>
+        </div>
+        <div class="bottom-save"><button class="btn btn-blue" data-action="save">Сохранить</button> или <button class="link" data-action="users">вернуться к списку</button></div>
+      </div>
+      <section id="section-body" hidden></section>
+      <footer class="platform-footnote">Meta и ее сервисы (Facebook, Instagram, WhatsApp, Threads) признаны экстремистскими организациями и запрещены на территории РФ.</footer>
+    </main>
+  </div>
+  <aside class="side-panel" id="side-panel" aria-label="Карточка клиента">
+    <div class="side-header">
+      <svg class="side-avatar" aria-hidden="true"><use href="#i-person"/></svg>
+      <div class="side-user">
+        <button class="link side-name" data-tab="profile"><b data-bind="display_name">a.petrov</b></button> <button class="link" data-action="public-profile">(профиль)</button>
+        <div class="side-email"><svg class="tiny-icon"><use href="#i-mail"/></svg> <span data-bind="email">a.petrov@example.test</span></div>
+        <div>Баланс<span class="colon">:</span> <span id="bonus-balance"></span></div>
+        <svg class="tiny-icon blue-text"><use href="#i-search"/></svg>
+        <div>Время в регионе пользователя: <b data-bind="region_time">21:35</b></div>
+        <div data-bind="country">Россия</div>
+        <button class="btn mini" data-action="communicate"><svg class="icon"><use href="#i-chat"/></svg> Общение с пользователем</button>
+      </div>
+      <button class="side-x" aria-label="Закрыть карточку клиента" data-action="toggle-side">×</button>
+      <div class="note-wrap"><button data-action="add-note">Добавить примечание</button></div>
+    </div>
+    <nav class="side-tabs" aria-label="Разделы карточки клиента">
+      <button data-side-tab="profile" title="Профиль" aria-label="Профиль"><svg><use href="#i-person"/></svg></button>
+      <button data-side-tab="history" class="active" title="История" aria-label="История"><svg><use href="#i-history"/></svg></button>
+      <button data-side-tab="orders" title="Заказы" aria-label="Заказы"><svg><use href="#i-cart"/></svg></button>
+      <button data-side-tab="visits" title="Посещения" aria-label="Посещения"><svg><use href="#i-phone"/></svg></button>
+      <button data-side-tab="webinars" title="Вебинары" aria-label="Вебинары"><svg><use href="#i-video"/></svg></button>
+      <button data-side-tab="related" title="Связанные пользователи" aria-label="Связанные пользователи"><svg><use href="#i-users"/></svg></button>
+      <span class="tab-spacer"></span>
+      <button data-side-tab="tasks" title="Задачи" aria-label="Задачи"><svg><use href="#i-check"/></svg></button>
+      <button data-side-tab="comments" title="Комментарии" aria-label="Комментарии"><svg><use href="#i-write"/></svg></button>
+      <button data-side-tab="calls" title="Звонки" aria-label="Звонки"><svg><use href="#i-receiver"/></svg></button>
+    </nav>
+    <div id="history-list" class="side-feed"></div>
+  </aside>
+  <button data-action="toggle-side" class="side-reopen" aria-label="Карточка клиента" title="Карточка клиента"><svg><use href="#i-person"/></svg></button>
+  <button class="help-button" data-action="help" aria-label="Помощь">?</button>
+  <div id="notice" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

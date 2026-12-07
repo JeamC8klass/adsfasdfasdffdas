@@ -1,0 +1,51 @@
+.school-registry-title { margin: 12px 0 17px; font-size: 32px; font-weight: 500; }
+.school-admin-tabs { display: flex; flex-wrap: wrap; margin: 0 0 24px; border-bottom: 1px solid #ddd; }
+.school-admin-tabs span { padding: 8px 12px; color: #555; }
+.school-admin-tabs span.active { background: #f1f1f1; font-weight: bold; }
+.local-view .school-tree-title { margin-top: 20px; font-size: 23px; }
+.school-tree-layout { display: grid; grid-template-columns: minmax(160px,220px) minmax(0,1fr); gap: 18px; align-items: start; }
+.school-tree-folders { border: 1px solid #ddd; }
+.school-folder { width: 100%; display: block; text-align: left; background: #fff; border: 0; padding: 8px 10px 8px 25px; color: #337d9f; }
+.school-folder:first-child { padding-left: 10px; }
+.school-folder:hover, .school-folder.selected { background: #f2f2f2; color: #222; }
+.school-pages-table { font-size: 13px; }
+.school-pages-table td:nth-child(1), .school-pages-table td:nth-child(4) { white-space: nowrap; }
+body.school-public-page { background: #fff; }
+.school-public-page .billing-banner, .school-public-page .school-name,
+.school-public-page .platform-footnote, .school-public-page .help-button { display: none; }
+.school-public-page .page { padding: 0; }
+.school-public-page #section-body { margin: 0; }
+.school-public-page .local-view { overflow: visible; }
+.school-form, .school-public-profile { width: calc(100% - 40px); max-width: 770px; margin: 75px auto; font-family: Roboto, Arial, sans-serif; color: #272727; }
+.school-form-title { margin: 0 0 25px; color: #222; font-size: 36px; font-weight: 700; line-height: 1.23; text-align: center; }
+.school-field { width: 100%; display: block; height: 60px; padding: 0 20px; margin: 0 0 25px; font-size: 16px; border: 1px solid #666; border-radius: 0; background: #fff; color: #222; }
+.school-field::placeholder { color: #666; opacity: 1; }
+.school-field:focus { outline: 2px solid #4384a7; outline-offset: 1px; }
+.school-slots { min-width: 0; border: 0; margin: 0 0 24px; padding: 0; }
+.school-sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+.school-slot { display: flex; align-items: flex-start; min-height: 72px; margin: 0; line-height: 1.4; cursor: pointer; }
+.school-slot input { flex: none; margin: 5px 10px 0 0; }
+.school-slot .slot-name, .school-slot .slot-places { display: block; }
+.slot-name { font-size: 17px; }
+.slot-places { font-size: 14px; color: #555; }
+.school-submit { display: block; max-width: 100%; min-height: 60px; margin: 0 auto; border: 0; border-radius: 0; padding: 6px 60px; color: #fff; font-size: 16px; font-weight: 700; }
+.school-submit.certification { min-width: min(208px,100%); background: #199c68; }
+.school-submit.lesson { min-width: min(257px,100%); background: #dc403b; }
+.school-submit:hover { filter: brightness(.94); }
+.school-submit:disabled { opacity: .58; }
+.school-message { margin: 0; }
+.school-message:not(:empty) { margin: 14px 0; font-size: 15px; color: #187242; }
+.school-message.error { color: #ad3432; }
+.school-public-profile { display: flex; align-items: flex-start; gap: 0; width: calc(100% - 84px); margin: 45px 22px 45px 62px; }
+.school-profile-info { margin: 4px 0 0 10px; }
+.school-avatar { width: 100px; height: 100px; color: #c5c5c5; flex: none; }
+.school-profile-info h1 { margin: 0 0 8px; font-size: 20px; line-height: 1.2; }
+.school-profile-info p { margin: 3px 0; }
+@media (max-width: 740px) {
+  .school-tree-layout { grid-template-columns: minmax(0,1fr); }
+  .school-form, .school-public-profile { width: calc(100% - 28px); margin: 38px auto; }
+  .school-form-title { font-size: 27px; margin-bottom: 24px; }
+  .school-field { padding-inline: 14px; }
+  .school-submit { padding-inline: 25px; }
+  .school-public-profile { flex-wrap: wrap; }
+}

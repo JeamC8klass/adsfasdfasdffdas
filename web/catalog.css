@@ -1,0 +1,21 @@
+.catalog-body > .btn { margin: 0 0 15px; }
+.catalog-body > h3 { font-size: 24px; margin: 18px 0 14px; }
+.catalog-body > h4 { font-size: 19px; margin: 16px 0 6px; }
+.catalog-course-list { margin-top: 12px; border: 1px solid #ddd; }
+.catalog-course { padding: 12px 15px; background: #f6f6f6; border-bottom: 1px solid #ddd; }
+.catalog-course:nth-child(even) { background: #fff; }
+.catalog-course:last-child { border-bottom: 0; }
+.catalog-course a { font-size: 17px; display: block; }
+.catalog-course small { display: block; color: #666; margin-top: 3px; }
+.catalog-dialog form { display: grid; gap: 11px; }
+.catalog-dialog h3 { margin: 0 0 5px; font-size: 22px; }
+.catalog-dialog label { display: grid; gap: 4px; }
+.catalog-dialog textarea { min-height: 105px; resize: vertical; }
+.catalog-toolbar { display: flex; gap: 8px; }
+.catalog-prose { white-space: pre-wrap; overflow-wrap: anywhere; }
+.catalog-board { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; }
+.catalog-lane { padding: 9px; background: #f4f4f4; }
+.catalog-lane h3 { margin: 2px 0 12px; }
+.catalog-ticket { padding: 12px; border: 1px solid #ddd; background: white; margin-bottom: 9px; }
+.catalog-ticket p { margin: 4px 0 8px; }
+@media (max-width:680px){ .catalog-board { grid-template-columns: 1fr; } }
